@@ -1,0 +1,230 @@
+{
+  "version": "4.1",
+  "name": "daq24",
+  "type": "ARM",
+  "deviceName": "HC32F460KETA",
+  "packDir": ".pack/HDSC/HC32F460.1.0.12",
+  "srcDirs": [],
+  "virtualFolder": {
+    "name": "<virtual_root>",
+    "files": [],
+    "folders": [
+      {
+        "name": "common",
+        "files": [
+          {
+            "path": "GCC/startup_hc32f460keta.S"
+          },
+          {
+            "path": "../common/system_hc32f460keta.c"
+          }
+        ],
+        "folders": []
+      },
+      {
+        "name": "source",
+        "files": [
+          {
+            "path": "source/main.c"
+          }
+        ],
+        "folders": [
+          {
+            "name": "app",
+            "files": [
+              { "path": "source/app/acq_service.c" },
+              { "path": "source/app/app.c" },
+              { "path": "source/app/cal_store.c" },
+              { "path": "source/app/param_store.c" },
+              { "path": "source/app/reg_map.c" }
+            ],
+            "folders": []
+          },
+          {
+            "name": "board",
+            "files": [
+              { "path": "source/board/board_init.c" }
+            ],
+            "folders": []
+          },
+          {
+            "name": "drivers",
+            "files": [
+              { "path": "source/drivers/ads131m08.c" },
+              { "path": "source/drivers/ads131m08_capture.c" }
+            ],
+            "folders": []
+          },
+          {
+            "name": "platform",
+            "files": [
+              { "path": "source/platform/platform_spi.c" },
+              { "path": "source/platform/platform_tick.c" },
+              { "path": "source/platform/platform_uart.c" }
+            ],
+            "folders": []
+          },
+          {
+            "name": "protocols",
+            "files": [
+              { "path": "source/protocols/modbus_frame.c" },
+              { "path": "source/protocols/modbus_pdu.c" },
+              { "path": "source/protocols/modbus_service.c" }
+            ],
+            "folders": []
+          },
+          {
+            "name": "utils",
+            "files": [
+              { "path": "source/utils/crc16.c" }
+            ],
+            "folders": []
+          }
+        ]
+      },
+      {
+        "name": "ddl_driver",
+        "files": [
+          { "path": "driver/src/hc32_ll.c" },
+          { "path": "driver/src/hc32_ll_aos.c" },
+          { "path": "driver/src/hc32_ll_clk.c" },
+          { "path": "driver/src/hc32_ll_crc.c" },
+          { "path": "driver/src/hc32_ll_dma.c" },
+          { "path": "driver/src/hc32_ll_efm.c" },
+          { "path": "driver/src/hc32_ll_fcg.c" },
+          { "path": "driver/src/hc32_ll_gpio.c" },
+          { "path": "driver/src/hc32_ll_icg.c" },
+          { "path": "driver/src/hc32_ll_interrupts.c" },
+          { "path": "driver/src/hc32_ll_pwc.c" },
+          { "path": "driver/src/hc32_ll_spi.c" },
+          { "path": "driver/src/hc32_ll_sram.c" },
+          { "path": "driver/src/hc32_ll_tmr0.c" },
+          { "path": "driver/src/hc32_ll_usart.c" },
+          { "path": "driver/src/hc32_ll_utility.c" },
+          { "path": "driver/src/hc32f460_ll_interrupts_share.c" }
+        ],
+        "folders": []
+      }
+    ]
+  },
+  "dependenceList": [],
+  "outDir": "build",
+  "miscInfo": {
+    "uid": "a3b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6"
+  },
+  "targets": {
+    "daq24_Debug": {
+      "cppPreprocessAttrs": {
+        "defineList": [
+          "__DEBUG",
+          "HC32F460",
+          "USE_DDL_DRIVER"
+        ],
+        "incList": [
+          "source",
+          "source/app",
+          "source/board",
+          "source/drivers",
+          "source/platform",
+          "source/protocols",
+          "source/utils",
+          "../common",
+          "driver/inc"
+        ],
+        "libList": []
+      },
+      "excludeList": [],
+      "settings": {
+        "debugger": "cortex-debug"
+      },
+      "toolchain": "GCC",
+      "toolchainConfigMap": {
+        "GCC": {
+          "archExtensions": "",
+          "cpuType": "Cortex-M4",
+          "floatingPointHardware": "none",
+          "options": {
+            "version": 4,
+            "afterBuildTasks": [],
+            "asm-compiler": {
+              "defines": []
+            },
+            "beforeBuildTasks": [],
+            "c/cpp-compiler": {
+              "C_FLAGS": "--specs=nano.specs --specs=nosys.specs -std=c99 -Wall -Wextra -ffunction-sections -fdata-sections",
+              "CXX_FLAGS": "-std=c++11",
+              "optimization": "level-0"
+            },
+            "global": {
+              "output-debug-info": "enable"
+            },
+            "linker": {
+              "misc-controls": "--specs=nano.specs --specs=nosys.specs -Wl,--gc-sections -Wl,--no-warn-rwx-segments",
+              "output-format": "elf"
+            }
+          },
+          "linkerScriptPath": "GCC/config/linker/HC32F460xE.ld",
+          "storageLayout": {
+            "RAM": [
+              {
+                "id": 1,
+                "isChecked": true,
+                "mem": {
+                  "size": "0x2F000",
+                  "startAddr": "0x1FFF8000"
+                },
+                "noInit": false,
+                "tag": "IRAM"
+              },
+              {
+                "id": 2,
+                "isChecked": false,
+                "mem": {
+                  "size": "0x1000",
+                  "startAddr": "0x200F0000"
+                },
+                "noInit": false,
+                "tag": "IRAM"
+              }
+            ],
+            "ROM": [
+              {
+                "id": 1,
+                "isChecked": true,
+                "isStartup": true,
+                "mem": {
+                  "size": "0x80000",
+                  "startAddr": "0x0"
+                },
+                "tag": "IROM"
+              }
+            ]
+          },
+          "useCustomScatterFile": true
+        }
+      },
+      "uploadConfigMap": {
+        "JLink": {
+          "baseAddr": "",
+          "bin": "",
+          "cpuInfo": {
+            "cpuName": "Cortex-M4",
+            "vendor": "HDSC"
+          },
+          "otherCmds": "",
+          "proType": 1,
+          "speed": 8000
+        },
+        "pyOCD": {
+          "baseAddr": "0x00000000",
+          "bin": "",
+          "config": "",
+          "otherCmds": "",
+          "speed": "8M",
+          "targetName": "hc32f460"
+        }
+      },
+      "uploader": "JLink"
+    }
+  }
+}

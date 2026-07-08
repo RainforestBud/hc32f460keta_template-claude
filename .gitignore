@@ -1,0 +1,48 @@
+# Build outputs
+*.o
+*.obj
+*.axf
+*.elf
+*.hex
+*.bin
+*.lib
+*.dep
+*.crf
+*.d
+*.lst
+*.map
+*.htm
+*.lnp
+*.sct
+*.iex
+*.build_log.htm
+*.tra
+*.i
+*.dat
+*.sim
+
+# MDK-ARM build
+Listings/
+Objects/
+JLinkLog.txt
+JLinkSettings.ini
+*.uvguix.*
+*.uvgui.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini

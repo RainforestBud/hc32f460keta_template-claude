@@ -1,0 +1,22 @@
+CompileFlags:
+  Add:
+    - -x
+    - c
+    - -std=c99
+    - -DHC32F460
+    - -DUSE_DDL_DRIVER
+    - -D__DEBUG
+    - -D__GNUC__
+    - -Isource
+    - -Isource/app
+    - -Isource/board
+    - -Isource/drivers
+    - -Isource/platform
+    - -Isource/protocols
+    - -Isource/utils
+    - -I../common
+    - -Idriver/inc
+  Remove:
+    - -m*
+    - -specs=*
+    - --target=*
